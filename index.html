@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DA-LICCO CONFESSIONS 💬</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:'Arial Black',Arial,Helvetica,sans-serif}
+  body{background:#070310;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;color:#fff}
+  .card{background:#0f0a24;width:100%;max-width:430px;border-radius:20px;padding:30px 24px;text-align:center;border:2px solid #2a1a5e;box-shadow:0 0 40px rgba(124,58,237,.4),0 10px 40px rgba(0,0,0,.6)}
+  .logo{width:95px;height:95px;background:linear-gradient(135deg,#2563EB,#A855F7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:44px;margin:0 auto 14px;box-shadow:0 0 30px rgba(168,85,247,.7);border:3px solid #fff}
+  h1{font-size:28px;letter-spacing:1px}
+  h1 span{background:linear-gradient(90deg,#3B82F6,#A855F7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .sub{color:#a5b4fc;font-size:13px;margin:10px 0 20px;font-weight:700;line-height:1.6}
+  .badge{display:inline-block;background:linear-gradient(90deg,#1e40af,#6d28d9);padding:8px 18px;border-radius:20px;font-size:12px;font-weight:900;margin-bottom:20px;border:1px solid #a78bfa}
+  textarea{width:100%;background:#1e1b4b;border:2px solid #4338ca;border-radius:12px;color:#fff;padding:15px;font-size:15px;font-family:Arial,sans-serif;outline:none;resize:none;min-height:130px}
+  textarea::placeholder{color:#64748b}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+  .pill{background:#1e1b4b;border:2px solid #312e81;padding:8px 12px;border-radius:20px;font-size:12px;cursor:pointer}
+  .pill.active{background:linear-gradient(90deg,#2563EB,#9333EA);border-color:#fff}
+  button{width:100%;background:linear-gradient(90deg,#2563EB,#9333EA);color:#fff;border:none;padding:16px;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 25px rgba(147,51,234,.6);margin-top:10px}
+  .btn-outline{background:#1e1b4b;border:2px solid #4338ca;box-shadow:none;display:block;text-decoration:none;color:#fff;padding:15px;border-radius:12px;font-size:14px;margin-top:12px}
+  #result{margin-top:16px;font-size:13px;line-height:1.6;font-weight:700;color:#c7d2fe;min-height:20px}
+  .footer{margin-top:22px;font-size:12px;color:#a5b4fc}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">💬</div>
+  <h1>DA-LICCO <span>CONFESSIONS</span></h1>
+  <p class="sub">SEND ANONYMOUS CONFESSION TO DA-LICCO<br>NO NAME. NO NUMBER. NO ONE WILL KNOW 🤫</p>
+  <div class="badge">● 100% ANONYMOUS • PHASE 1</div>
+
+  <textarea id="msg" placeholder="Type your confession / question here... be honest 👀"></textarea>
+
+  <div class="pills" id="pills">
+    <div class="pill active" onclick="pick(this)">😂 FUNNY</div>
+    <div class="pill" onclick="pick(this)">❤️ CRUSH</div>
+    <div class="pill" onclick="pick(this)">😭 SECRET</div>
+    <div class="pill" onclick="pick(this)">❓ QUESTION</div>
+  </div>
+
+  <button onclick="sendConfess()">SEND ANONYMOUSLY →</button>
+  <div id="result"></div>
+
+  <a class="btn-outline" href="https://whatsapp.com/channel/0029VbEGWN1DTkJw4i7ry919" target="_blank">📢 FOLLOW CHANNEL TO SEE IF YOURS GETS POSTED</a>
+  <a class="btn-outline" href="https://whatsapp.com/channel/0029VbEGWN1DTkJw4i7ry919" target="_blank">👑 BACK TO DA-LICCO MD</a>
+
+  <div class="footer">POWERED BY <b>DA LICCO SAKHILE</b><br>YOUR IDENTITY IS NEVER SAVED</div>
+</div>
+
+<script>
+let category = 'FUNNY';
+function pick(el){
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  el.classList.add('active');
+  category = el.innerText;
+}
+async function sendConfess(){
+  const msg = document.getElementById('msg').value.trim();
+  const res = document.getElementById('result');
+  if(!msg){ res.innerHTML='<span style="color:#ff5c5c">TYPE SOMETHING FIRST 👀</span>'; return; }
+  if(msg.length < 3){ res.innerHTML='<span style="color:#ff5c5c">TOO SHORT BRO 😂</span>'; return; }
+  res.innerHTML='SENDING...';
+  try{
+    const r = await fetch('/confess',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message:msg, category:category})});
+    const d = await r.json();
+    if(d.success){
+      document.getElementById('msg').value='';
+      res.innerHTML='✅ SENT! CHECK MY CHANNEL — YOURS MIGHT GET POSTED 👑';
+    } else {
+      res.innerHTML='❌ FAILED, TRY AGAIN';
+    }
+  }catch(e){ res.innerHTML='❌ CONNECTION ERROR, TRY AGAIN'; }
+}
+</script>
+</body>
+</html>
