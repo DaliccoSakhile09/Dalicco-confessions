@@ -20,6 +20,7 @@
   .pill.active{background:linear-gradient(90deg,#2563EB,#9333EA);border-color:#fff}
   button{width:100%;background:linear-gradient(90deg,#2563EB,#9333EA);color:#fff;border:none;padding:16px;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer;box-shadow:0 5px 25px rgba(147,51,234,.6);margin-top:10px}
   .btn-outline{background:#1e1b4b;border:2px solid #4338ca;box-shadow:none;display:block;text-decoration:none;color:#fff;padding:15px;border-radius:12px;font-size:14px;margin-top:12px}
+  .btn-green{background:#25D366;border:2px solid #25D366;display:block;text-decoration:none;color:#fff;padding:15px;border-radius:12px;font-size:14px;font-weight:900;margin-top:12px}
   #result{margin-top:16px;font-size:13px;line-height:1.6;font-weight:700;color:#c7d2fe;min-height:20px}
   .footer{margin-top:22px;font-size:12px;color:#a5b4fc}
 </style>
@@ -43,7 +44,7 @@
   <button onclick="sendConfess()">SEND ANONYMOUSLY →</button>
   <div id="result"></div>
 
-  <a class="btn-outline" href="https://whatsapp.com/channel/0029VbEGWN1DTkJw4i7ry919" target="_blank">📢 FOLLOW CHANNEL TO SEE IF YOURS GETS POSTED</a>
+  <a class="btn-green" href="https://whatsapp.com/channel/0029VbDoScZ23n3k4WE6mz2D" target="_blank">💜 FOLLOW INK & THOUGHTS TO SEE IF YOURS GETS POSTED</a>
   <a class="btn-outline" href="https://whatsapp.com/channel/0029VbEGWN1DTkJw4i7ry919" target="_blank">👑 BACK TO DA-LICCO MD</a>
 
   <div class="footer">POWERED BY <b>DA LICCO SAKHILE</b><br>YOUR IDENTITY IS NEVER SAVED</div>
@@ -67,7 +68,7 @@ async function sendConfess(){
     const d = await r.json();
     if(d.success){
       document.getElementById('msg').value='';
-      res.innerHTML='✅ SENT! CHECK MY CHANNEL — YOURS MIGHT GET POSTED 👑';
+      res.innerHTML='✅ SENT! CHECK INK & THOUGHTS — YOURS MIGHT GET POSTED 👑';
     } else {
       res.innerHTML='❌ FAILED, TRY AGAIN';
     }
